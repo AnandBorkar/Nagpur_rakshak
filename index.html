@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nagpur Rakshak | Smart Civic Reporting</title>
+  <meta name="description" content="Nagpur Rakshak - AI-powered civic issue reporting and authority dashboard.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="nagpur rakshak logo.jpeg" alt="Nagpur Rakshak Logo" class="logo">
+      <div><h1>Nagpur Rakshak</h1><span>Smart Civic Reporting</span></div>
+    </div>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#report">Report Issue</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#emergency">Emergency</a>
+      <button class="primary small" id="openChat">🤖 AI Chat</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <span class="badge">🇮🇳 Built for a safer & smarter Nagpur</span>
+        <h2>Report. Track. <span>Resolve.</span></h2>
+        <p>Report potholes, waterlogging, blocked roads, garbage and other civic problems with location, evidence and AI-assisted priority.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#report">🚨 Report an Issue</a>
+          <a class="secondary" href="#dashboard">📊 View Dashboard</a>
+        </div>
+        <div class="stats">
+          <div><b id="statReports">0</b><span>Reports</span></div>
+          <div><b id="statPending">0</b><span>Pending</span></div>
+          <div><b id="statResolved">0</b><span>Resolved</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="shield">🛡️</div>
+        <h3>AI Civic Assistant</h3>
+        <p>Analyze an issue, suggest priority and guide citizens to the right action.</p>
+        <button class="primary full" id="heroChat">Ask AI Assistant</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="eyebrow">CORE FEATURES</span>
+        <h2>One platform for civic action</h2>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="icon">📍</div><h3>Location Based</h3><p>Capture your current location and attach it to a civic report.</p></article>
+        <article class="card"><div class="icon">🤖</div><h3>AI Analysis</h3><p>Get an instant demo analysis of issue type, severity and priority.</p></article>
+        <article class="card"><div class="icon">📊</div><h3>Authority Dashboard</h3><p>Track pending, in-progress and resolved reports in one place.</p></article>
+        <article class="card"><div class="icon">💬</div><h3>Citizen Support</h3><p>Use the AI assistant for reporting guidance and civic safety tips.</p></article>
+      </div>
+    </section>
+
+    <section id="report" class="section alt">
+      <div class="section-title">
+        <span class="eyebrow">CITIZEN PORTAL</span>
+        <h2>Report a Civic Issue</h2>
+        <p>Fill the form below. This demo stores reports in your browser.</p>
+      </div>
+
+      <div class="form-layout">
+        <form id="reportForm" class="panel">
+          <div class="form-grid">
+            <label>Name
+              <input id="name" required placeholder="Your name">
+            </label>
+            <label>Issue Type
+              <select id="issueType" required>
+                <option value="">Select issue</option>
+                <option>Pothole</option>
+                <option>Waterlogging</option>
+                <option>Blocked Road</option>
+                <option>Garbage</option>
+                <option>Broken Streetlight</option>
+                <option>Traffic Issue</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Priority
+              <select id="priority">
+                <option>Normal</option>
+                <option>Urgent</option>
+                <option>Emergency</option>
+              </select>
+            </label>
+            <label>Photo
+              <input id="photo" type="file" accept="image/*">
+            </label>
+          </div>
+
+          <label>Description
+            <textarea id="description" required rows="4" placeholder="Describe the problem..."></textarea>
+          </label>
+
+          <div class="location-row">
+            <label class="grow">Location
+              <input id="location" placeholder="Click Detect Location" readonly>
+            </label>
+            <button type="button" class="secondary location-btn" id="locationBtn">📍 Detect Location</button>
+          </div>
+
+          <div id="preview" class="image-preview hidden"></div>
+
+          <div class="ai-box">
+            <div>
+              <strong>🤖 AI Analysis</strong>
+              <p id="aiText">Select an issue and click Analyze to get a demo AI assessment.</p>
+            </div>
+            <button type="button" class="secondary" id="analyzeBtn">Analyze</button>
+          </div>
+
+          <button class="primary full" type="submit">🚨 Submit Report</button>
+        </form>
+
+        <aside class="panel tips">
+          <h3>📌 Reporting Tips</h3>
+          <ul>
+            <li>Take a clear photo of the issue.</li>
+            <li>Use the exact location whenever possible.</li>
+            <li>Explain how the issue affects people.</li>
+            <li>Use Emergency only for immediate safety risks.</li>
+          </ul>
+          <div class="mini-alert">⚠️ This hackathon demo uses browser storage. A real deployment can connect FastAPI + MongoDB.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-title row-title">
+        <div><span class="eyebrow">AUTHORITY PORTAL</span><h2>Live Civic Dashboard</h2></div>
+        <button class="secondary" id="clearData">Reset Demo Data</button>
+      </div>
+      <div class="dashboard-cards">
+        <div><span>Total</span><b id="dashTotal">0</b></div>
+        <div><span>Pending</span><b id="dashPending">0</b></div>
+        <div><span>In Progress</span><b id="dashProgress">0</b></div>
+        <div><span>Resolved</span><b id="dashResolved">0</b></div>
+      </div>
+
+      <div class="panel table-wrap">
+        <div class="table-head">
+          <h3>Recent Reports</h3>
+          <select id="filterStatus">
+            <option>All</option>
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+          </select>
+        </div>
+        <div id="reportsList"></div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="section-title"><span class="eyebrow">SMART NAGPUR</span><h2>Issue Overview</h2></div>
+      <div class="overview">
+        <div class="map-placeholder">
+          <div class="map-grid"></div>
+          <div class="map-pin p1">📍</div><div class="map-pin p2">📍</div><div class="map-pin p3">📍</div>
+          <div class="map-label">🗺️ Nagpur Civic Issue Map</div>
+          <small>Demo map area — connect Leaflet/OpenStreetMap for live maps.</small>
+        </div>
+        <div class="panel">
+          <h3>🚦 Priority Zones</h3>
+          <div class="risk"><span>High Risk</span><b>3</b></div>
+          <div class="risk"><span>Medium Risk</span><b>7</b></div>
+          <div class="risk"><span>Normal</span><b>12</b></div>
+          <hr>
+          <h3>🌧️ Weather & Water</h3>
+          <p>Rainfall: <strong>Moderate</strong></p>
+          <p>Water level: <strong>Normal</strong></p>
+          <p>Blocked roads: <strong>2</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="emergency" class="section">
+      <div class="section-title"><span class="eyebrow">SAFETY</span><h2>Emergency Contacts</h2></div>
+      <div class="emergency-grid">
+        <a class="emergency-card" href="tel:112"><span>🚨</span><b>112</b><small>Emergency</small></a>
+        <a class="emergency-card" href="tel:100"><span>👮</span><b>100</b><small>Police</small></a>
+        <a class="emergency-card" href="tel:101"><span>🔥</span><b>101</b><small>Fire</small></a>
+        <a class="emergency-card" href="tel:108"><span>🚑</span><b>108</b><small>Ambulance</small></a>
+        <a class="emergency-card" href="tel:#202"><span>🛣️</span><b>#202</b><small>Road Issuue</small></a>
+        <a class="emergency-card" href="tel:#802"><span>🌊</span><b>#802</b><small>Walerlogging</small></a>
+        <a class="emergency-card" href="tel:#603"><span>🚮</span><b>#603</b><small>Garbage</small></a>
+        <a class="emergency-card" href="tel:#501"><span>🛠️</span><b>#501</b><small>Other</small></a>
+      </div>
+    </section>
+  </main>
+
+  
+
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <!-- Brand Section -->
+        <div class="footer-brand">
+            <h2> <img src="nagpur rakshak logo.jpeg" alt="Nagpur Rakshak Logo" class="logo"> Nagpur Rakshak</h2>
+            <p>
+                Smart Civic Issue Reporting Platform<br>
+                for a Safer and Smarter Nagpur.
+            </p>
+
+            <p class="location">📍 Nagpur, Maharashtra</p>
+        </div>
+
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+
+            <div class="footer-links">
+                <a href="#report">📝 Report Issue</a>
+                <a href="#map">🗺️ Live Issue Map</a>
+                <a href="#emergency">🚨 Emergency Contacts</a>
+                <a href="#ai">🤖 AI Assistant</a>
+            </div>
+        </div>
+
+
+        <!-- Mission -->
+        <div class="footer-section">
+            <h3>Our Mission</h3>
+
+            <p>
+                Empowering citizens to report civic problems,
+                track issues and contribute towards a
+                cleaner, safer and smarter Nagpur.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- Bottom Footer -->
+    <div class="footer-bottom">
+
+        <p>
+            “Report. Respond. Resolve. Together for a Safer Nagpur.”
+        </p>
+
+        <hr>
+
+        <p class="copyright">
+            © 2026 <strong>Nagpur Rakshak</strong>. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+  <div class="chat-overlay hidden" id="chatOverlay">
+    <div class="chat-box">
+      <div class="chat-head"><b>🤖 Nagpur Rakshak AI</b><button id="closeChat">×</button></div>
+      <div class="messages" id="messages">
+        <div class="bot msg">Hello! I can help you report civic issues. Try asking: “How do I report a pothole?”</div>
+      </div>
+      <div class="chat-input">
+        <input id="chatInput" placeholder="Ask something...">
+        <button class="primary" id="sendChat">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
